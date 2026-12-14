@@ -243,11 +243,12 @@
 
       if (!select.dataset.bound) {
         select.dataset.bound = "1";
-        select.addEventListener("change", () => {
+        select.addEventListener("change", async () => {
           activeMemberId = Number(select.value);
           localStorage.setItem(STORAGE_KEY, String(activeMemberId));
           updateMemberChrome();
-          loadNotifications();
+          await loadWishlist();
+          await loadNotifications();
           window.dispatchEvent(new CustomEvent("skillswap:member-changed", { detail: { memberId: activeMemberId } }));
         });
       }
@@ -264,28 +265,50 @@
     const dotEl = document.getElementById("notif-dot");
     if (!listEl) return;
     try {
-      const [sessData, msgData] = await Promise.all([
+      const [notifData, sessData] = await Promise.all([
+        apiFetch(`/api/notifications?member_id=${activeMemberId}`),
         apiFetch(`/api/my-sessions?member_id=${activeMemberId}`),
-        apiFetch(`/api/messages?member_id=${activeMemberId}`),
       ]);
+      const notifs = notifData.notifications || [];
       const upcoming = (sessData.bookings || []).filter((b) => b.status === "Booked").slice(0, 2);
-      const msgs = (msgData.messages || []).slice(0, 2);
+      const unreadCount = notifs.filter((n) => Number(n.is_read) === 0).length;
+
       const items = [];
+      if (unreadCount > 0) {
+        items.push(`<div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+          <button type="button" id="mark-notifs-read-btn" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:0.75rem;">Mark all read</button>
+        </div>`);
+      }
+      notifs.slice(0, 5).forEach((n) => {
+        const unreadStyle = Number(n.is_read) === 0 ? "border-left:3px solid var(--blue);padding-left:8px;" : "opacity:0.78;";
+        items.push(`<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:0.82rem;${unreadStyle}">
+          <strong>${escapeHtml(n.title)}:</strong> ${escapeHtml(n.body)}
+        </div>`);
+      });
       upcoming.forEach((b) => {
-        items.push(`<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
-          <strong>Upcoming:</strong> ${escapeHtml(b.skill_title)} (${escapeHtml(b.booking_code)})<br/>
+        items.push(`<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:0.82rem;">
+          <strong>Reminder:</strong> ${escapeHtml(b.skill_title)} (${escapeHtml(b.booking_code)})<br/>
           <span style="color:var(--text-muted);">${escapeHtml(formatDateTime(b.start_time))}</span>
         </div>`);
       });
-      msgs.forEach((m) => {
-        items.push(`<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:0.84rem;">
-          <strong>${escapeHtml(m.sender_name)}:</strong> ${escapeHtml(m.body)}
-        </div>`);
-      });
-      if (dotEl) dotEl.style.display = items.length ? "block" : "none";
+
+      if (dotEl) dotEl.style.display = unreadCount > 0 || upcoming.length > 0 ? "block" : "none";
       listEl.innerHTML = items.length
         ? items.join("")
         : `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">All caught up!</p>`;
+
+      const markBtn = document.getElementById("mark-notifs-read-btn");
+      if (markBtn) {
+        markBtn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          await apiFetch("/api/notifications/read-all", {
+            method: "POST",
+            body: JSON.stringify({ member_id: activeMemberId }),
+          });
+          await loadNotifications();
+          showToast("Notifications marked as read");
+        });
+      }
     } catch {
       listEl.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">No new alerts.</p>`;
     }

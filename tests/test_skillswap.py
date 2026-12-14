@@ -386,6 +386,32 @@ class SkillSwapHttpTests(unittest.TestCase):
         codes = [e["booking_code"] for e in wallet["entries"]]
         self.assertIn(booked["booking_code"], codes)
 
+        # Verify new member receives exactly 10 initial credits
+        status, new_member = self._post_json(
+            "/api/members", {"name": "Riya Patel", "major": "Design", "year": "Sophomore"}
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(new_member["balance"], 10)
+
+        # Verify wishlist toggle & persistence
+        status, wish = self._post_json("/api/wishlist", {"member_id": 1, "offer_id": speak["id"]})
+        self.assertEqual(status, 200)
+        self.assertTrue(wish["saved"])
+        _, wish_get = self._get("/api/wishlist?member_id=1")
+        self.assertIn(speak["id"], json.loads(wish_get)["wishlist_ids"])
+
+        # Verify notifications & mark-all-read
+        _, notifs_raw = self._get("/api/notifications?member_id=1")
+        notifs = json.loads(notifs_raw)["notifications"]
+        self.assertGreaterEqual(len(notifs), 1)
+        status, _ = self._post_json("/api/notifications/read-all", {"member_id": 1})
+        self.assertEqual(status, 200)
+
+        # Verify dashboard & leaderboard & messages endpoints
+        for ep in ["/api/dashboard?member_id=1", "/api/leaderboard", "/api/messages?member_id=1"]:
+            st, _ = self._get(ep)
+            self.assertEqual(st, 200)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

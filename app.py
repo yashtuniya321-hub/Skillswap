@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import json
 import mimetypes
 import os
@@ -32,6 +33,17 @@ PAGE_ROUTES = {
 def get_roll_number() -> str:
     """Return configured roll number, defaulting to 2601040044."""
     return os.environ.get("SKILLSWAP_ROLL_NO") or os.environ.get("ROLL_NUMBER") or "2601040044"
+
+
+_INITIALIZED_DBS: set[str] = set()
+
+
+def _resolve_db_path(server: Any) -> str:
+    db_path = getattr(server, "db_path", None) or db.get_db_path()
+    if db_path not in _INITIALIZED_DBS:
+        db.init_db(db_path, seed=True)
+        _INITIALIZED_DBS.add(db_path)
+    return db_path
 
 
 class SkillSwapHandler(BaseHTTPRequestHandler):
@@ -118,7 +130,7 @@ class SkillSwapHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, {"status": "ok", "roll_number": get_roll_number()})
             return
 
-        db_path = getattr(self.server, "db_path", None)
+        db_path = _resolve_db_path(getattr(self, "server", None))
         conn = db.get_connection(db_path)
         try:
             if path == "/api/members":
@@ -197,7 +209,7 @@ class SkillSwapHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
-        db_path = getattr(self.server, "db_path", None)
+        db_path = _resolve_db_path(getattr(self, "server", None))
         conn = db.get_connection(db_path)
         try:
             body = self._read_json_body()
@@ -301,9 +313,60 @@ def create_server(host: str = "0.0.0.0", port: int = 8000, db_path: str | None =
     """Initialize SQLite and create a configured ThreadingHTTPServer."""
     resolved_db = db_path or db.get_db_path()
     db.init_db(resolved_db, seed=True)
+    _INITIALIZED_DBS.add(resolved_db)
     server = ThreadingHTTPServer((host, port), SkillSwapHandler)
     server.db_path = resolved_db  # type: ignore[attr-defined]
     return server
+
+
+# Export Vercel BaseHTTPRequestHandler entrypoint
+handler = SkillSwapHandler
+
+
+class _WsgiAdapter(SkillSwapHandler):
+    """Lightweight WSGI adapter around SkillSwapHandler for Gunicorn/WSGI/Vercel hosts."""
+
+    def __init__(self, method: str, path: str, headers: dict[str, str], body: bytes) -> None:
+        self.command = method
+        self.path = path
+        self.request_version = "HTTP/1.1"
+        self.headers = headers  # type: ignore[assignment]
+        self.rfile = io.BytesIO(body)
+        self.wfile = io.BytesIO()
+        self.server = None  # type: ignore[assignment]
+        self._status = 200
+        self._resp_headers: list[tuple[str, str]] = []
+
+    def send_response(self, code: int, message: str | None = None) -> None:
+        self._status = int(code)
+
+    def send_header(self, keyword: str, value: str) -> None:
+        self._resp_headers.append((keyword, value))
+
+    def end_headers(self) -> None:
+        pass
+
+
+def application(environ: dict[str, Any], start_response: Any) -> list[bytes]:
+    """WSGI entrypoint compatible with Gunicorn, Render, and Vercel Python runtime."""
+    method = environ.get("REQUEST_METHOD", "GET").upper()
+    path = environ.get("PATH_INFO", "/")
+    query = environ.get("QUERY_STRING", "")
+    full_path = f"{path}?{query}" if query else path
+    length = int(environ.get("CONTENT_LENGTH") or "0")
+    body = environ["wsgi.input"].read(length) if length > 0 and "wsgi.input" in environ else b""
+    headers = {"Content-Length": str(len(body))}
+    req_handler = _WsgiAdapter(method, full_path, headers, body)
+    if method == "POST":
+        req_handler.do_POST()
+    else:
+        req_handler.do_GET()
+    reason = HTTPStatus(req_handler._status).phrase
+    start_response(f"{req_handler._status} {reason}", req_handler._resp_headers)
+    return [req_handler.wfile.getvalue()]
+
+
+app = application
 
 
 def main() -> None:

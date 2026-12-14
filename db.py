@@ -26,8 +26,14 @@ class DomainError(Exception):
 
 
 def get_db_path() -> str:
-    """Return the SQLite database path from env or default workspace file."""
-    return os.environ.get("SKILLSWAP_DB_PATH", str(BASE_DIR / "skillswap.db"))
+    """Return the SQLite database path from env, default workspace file, or /tmp fallback."""
+    env_path = os.environ.get("SKILLSWAP_DB_PATH")
+    if env_path:
+        return env_path
+    default_path = BASE_DIR / "skillswap.db"
+    if os.access(BASE_DIR, os.W_OK):
+        return str(default_path)
+    return "/tmp/skillswap.db"
 
 
 def now_utc() -> datetime:
