@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+  <rect width="360" height="200" fill="#18181B"/>
+  <circle cx="60" cy="160" r="80" fill="#F97316" opacity="0.16"/>
+  <!-- Git Branch Graph -->
+  <rect x="24" y="24" width="312" height="152" rx="12" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+  <line x1="64" y1="68" x2="296" y2="68" stroke="#3B82F6" stroke-width="3"/>
+  <path d="M110 68 C 130 68, 130 128, 154 128 L 236 128 C 258 128, 258 68, 276 68" fill="none" stroke="#F97316" stroke-width="3"/>
+  <circle cx="64" cy="68" r="8" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="110" cy="68" r="8" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="164" cy="128" r="8" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="222" cy="128" r="8" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="276" cy="68" r="9" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="52" y="48" fill="#93C5FD" font-family="monospace" font-size="10">main</text>
+  <text x="150" y="152" fill="#FDBA74" font-family="monospace" font-size="10">feature/pr-ready</text>
+  <text x="256" y="48" fill="#6EE7B7" font-family="monospace" font-size="10">merged</text>
+</svg>

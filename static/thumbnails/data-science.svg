@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+  <rect width="360" height="200" fill="#0F172A"/>
+  <circle cx="300" cy="40" r="80" fill="#10B981" opacity="0.16"/>
+  <!-- Analytical Bar & Line Chart -->
+  <rect x="24" y="24" width="206" height="152" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <rect x="44" y="112" width="22" height="44" rx="4" fill="#3B82F6"/>
+  <rect x="76" y="88" width="22" height="68" rx="4" fill="#38BDF8"/>
+  <rect x="108" y="68" width="22" height="88" rx="4" fill="#10B981"/>
+  <rect x="140" y="96" width="22" height="60" rx="4" fill="#8B5CF6"/>
+  <rect x="172" y="54" width="22" height="102" rx="4" fill="#FBBF24"/>
+  <polyline points="55,104 87,80 119,60 151,88 183,46" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Metrics Card -->
+  <rect x="244" y="24" width="92" height="152" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="256" y="54" fill="#94A3B8" font-family="sans-serif" font-size="9" font-weight="700">R² SCORE</text>
+  <text x="256" y="78" fill="#34D399" font-family="monospace" font-size="16" font-weight="700">0.94</text>
+  <text x="256" y="112" fill="#94A3B8" font-family="sans-serif" font-size="9" font-weight="700">STACK</text>
+  <text x="256" y="132" fill="#38BDF8" font-family="monospace" font-size="10">pandas</text>
+  <text x="256" y="148" fill="#FBBF24" font-family="monospace" font-size="10">numpy</text>
+</svg>

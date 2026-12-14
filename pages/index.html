@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Student Skill Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="home">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar navigation">
+      <div>
+        <a href="/" class="sidebar-brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>SkillSwap</span>
+        </a>
+        <nav class="sidebar-nav">
+          <a href="/" class="side-link" aria-current="page">
+            <span class="side-link-left">Marketplace</span>
+          </a>
+          <div class="sidebar-group-label">Categories</div>
+          <div class="sidebar-cats">
+            <a href="/marketplace?category=Coding" class="side-sublink">Coding</a>
+            <a href="/marketplace?category=Design" class="side-sublink">Design</a>
+            <a href="/marketplace?category=Communication" class="side-sublink">Communication</a>
+            <a href="/marketplace?category=Data%20%26%20AI" class="side-sublink">Data &amp; AI</a>
+            <a href="/marketplace?category=Academics" class="side-sublink">Academics</a>
+          </div>
+          <a href="/wallet" class="side-link">
+            <span class="side-link-left">My Wallet</span>
+            <span class="side-badge" data-balance-display>—</span>
+          </a>
+          <a href="/my-sessions" class="side-link">
+            <span class="side-link-left">My Sessions</span>
+            <span class="side-badge" data-upcoming-badge>0 upcoming</span>
+          </a>
+          <a href="/mentor-desk" class="side-link">
+            <span class="side-link-left">Mentor Desk</span>
+          </a>
+          <a href="/leaderboard" class="side-link">
+            <span class="side-link-left">Campus Leaderboard</span>
+          </a>
+          <a href="/messages" class="side-link">
+            <span class="side-link-left">Messages</span>
+          </a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="profile-mini">
+          <span class="avatar" data-member-initials>AS</span>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-member-name-display>Aarav Sharma</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);" data-member-meta-display>Computer Science</div>
+            <div style="font-size:0.72rem;color:var(--blue);font-weight:700;">Roll no. {{ROLL_NUMBER}}</div>
+          </div>
+        </div>
+        <a href="/mentor-desk" class="btn btn-outline btn-sm" style="width:100%;">+ Offer a Skill</a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+          <div class="top-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="top-global-search" class="top-search" type="search" placeholder="Search marketplace, skills, or mentors..." aria-label="Search marketplace" />
+          </div>
+          <div class="breadcrumb">Marketplace / <strong>Home</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="credit-pill" data-balance-display data-balance-prefix="+ " aria-live="polite">+ — credits</span>
+          <div class="notif-wrap">
+            <button id="notif-btn" type="button" class="notif-btn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notif-dot" class="notif-dot"></span>
+            </button>
+            <div id="notif-popover" class="notif-popover" role="region" aria-label="Notifications">
+              <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px;">Campus Updates</div>
+              <div id="notif-list">Loading...</div>
+            </div>
+          </div>
+          <label class="sr-only" for="member-switcher">Active demo member</label>
+          <select id="member-switcher" class="member-select"></select>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- 3-Slide Animated Hero Carousel -->
+        <section id="hero-carousel" class="hero-carousel animate-enter" style="--stagger:0" aria-label="Featured highlights">
+          <div class="hero-spotlight" aria-hidden="true"></div>
+          <div id="carousel-track" class="carousel-track">
+            <!-- Slide 1: Learn & Teach -->
+            <div class="carousel-slide slide-navy">
+              <svg class="slide-svg-bg" viewBox="0 0 900 380" fill="none" aria-hidden="true">
+                <path class="slide-svg-path" d="M-20 320 C 200 180, 420 380, 920 90" stroke="url(#grad1)" stroke-width="2.5" />
+                <path class="slide-svg-path" d="M120 390 C 350 220, 620 260, 940 180" stroke="url(#grad2)" stroke-width="1.8" />
+                <circle cx="140" cy="70" r="2.5" fill="#6EE7B7" opacity="0.7" />
+                <circle cx="480" cy="48" r="2" fill="#FCD34D" opacity="0.8" />
+                <circle cx="810" cy="290" r="3" fill="#93C5FD" opacity="0.7" />
+                <defs>
+                  <linearGradient id="grad1" x1="0" y1="0" x2="900" y2="0"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+                  <linearGradient id="grad2" x1="0" y1="0" x2="900" y2="0"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+                </defs>
+              </svg>
+              <div class="slide-copy">
+                <span class="hero-pill">✓ College Peer-to-Peer Learning</span>
+                <h1 class="slide-title">Teach what you know.<br/><span class="accent-mint">Learn something new.</span></h1>
+                <p class="slide-desc">Exchange skills with fellow students on campus. Book 1-on-1 sessions with credits you earn by teaching.</p>
+                <a href="/marketplace" class="btn btn-gold btn-magnetic">Explore Skills →</a>
+              </div>
+              <div class="slide-visual" aria-hidden="true">
+                <div class="hero-photo-frame">
+                  <img class="hero-photo" src="/static/images/hero-student.jpg" alt="Student mentor on campus" />
+                  <div class="floating-chip chip-python">Python · 3 credits</div>
+                  <div class="floating-chip chip-figma">Figma · 2 credits</div>
+                  <div class="floating-chip chip-credit">+3 Credits Earned</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Discover Skills -->
+            <div class="carousel-slide slide-emerald">
+              <svg class="slide-svg-bg" viewBox="0 0 900 380" fill="none" aria-hidden="true">
+                <ellipse class="slide-svg-path" cx="650" cy="190" rx="220" ry="110" stroke="#6EE7B7" stroke-width="1.6" />
+                <ellipse class="slide-svg-path" cx="650" cy="190" rx="160" ry="70" stroke="#FCD34D" stroke-width="1.4" />
+              </svg>
+              <div class="slide-copy">
+                <span class="hero-pill">Campus Skill Directory</span>
+                <h2 class="slide-title">Find, Book &amp; Learn<br/><span class="accent-mint">Skills on Campus.</span></h2>
+                <p class="slide-desc">Browse verified 30- and 60-minute sessions across Coding, Design, Communication, Data &amp; AI, and Academics.</p>
+                <a href="/marketplace" class="btn btn-emerald btn-magnetic">Discover Categories →</a>
+              </div>
+              <div class="slide-visual" aria-hidden="true">
+                <div class="orbital-stage">
+                  <div class="card-3d-stack">
+                    <div class="mini-3d-card"><span>💻</span><span>Coding · Python &amp; Java</span></div>
+                    <div class="mini-3d-card"><span>🎨</span><span>Design · Figma &amp; Grid</span></div>
+                    <div class="mini-3d-card"><span>🎙️</span><span>Communication · Pitching</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Earn Credits -->
+            <div class="carousel-slide slide-purple">
+              <svg class="slide-svg-bg" viewBox="0 0 900 380" fill="none" aria-hidden="true">
+                <circle class="slide-svg-path" cx="660" cy="190" r="130" stroke="#FCD34D" stroke-width="1.8" />
+                <circle class="slide-svg-path" cx="660" cy="190" r="85" stroke="#C4B5FD" stroke-width="1.4" />
+                <circle cx="520" cy="80" r="3" fill="#FCD34D" />
+                <circle cx="790" cy="110" r="2.5" fill="#FDE68A" />
+              </svg>
+              <div class="slide-copy">
+                <span class="hero-pill">Mentor &amp; Earn</span>
+                <h2 class="slide-title">Share Your Skills.<br/><span class="accent-gold">Earn Credits.</span></h2>
+                <p class="slide-desc">Publish your own 1-on-1 sessions, complete bookings on Mentor Desk, and grow your campus wallet balance.</p>
+                <a href="/mentor-desk" class="btn btn-gold btn-magnetic">Start Teaching →</a>
+              </div>
+              <div class="slide-visual" aria-hidden="true">
+                <div class="orbital-stage" style="gap:18px;">
+                  <div class="coin-badge">+4 cr</div>
+                  <svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="1.6" style="filter:drop-shadow(0 12px 24px rgba(0,0,0,0.35));animation:floatSlow 5s ease-in-out infinite;">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="rgba(253,230,138,0.2)"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                  <div class="coin-badge" style="animation-delay:0.8s;">+3 cr</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="carousel-prev" type="button" class="carousel-arrow prev" aria-label="Previous slide">‹</button>
+          <button id="carousel-next" type="button" class="carousel-arrow next" aria-label="Next slide">›</button>
+          <div class="carousel-dots" role="tablist" aria-label="Slide selector">
+            <button type="button" class="carousel-dot is-active" aria-label="Slide 1"><span class="carousel-dot-fill"></span></button>
+            <button type="button" class="carousel-dot" aria-label="Slide 2"><span class="carousel-dot-fill"></span></button>
+            <button type="button" class="carousel-dot" aria-label="Slide 3"><span class="carousel-dot-fill"></span></button>
+          </div>
+        </section>
+
+        <div id="home-banner" aria-live="polite"></div>
+
+        <!-- Available This Week Section -->
+        <section class="animate-enter" style="--stagger:1" aria-labelledby="available-heading">
+          <div class="section-bar">
+            <div>
+              <h2 id="available-heading">Available This Week</h2>
+            </div>
+            <a href="/marketplace" style="color:var(--blue);font-weight:700;font-size:0.9rem;">Browse all offers →</a>
+          </div>
+
+          <div class="cat-tabs" role="tablist" aria-label="Filter by skill category">
+            <button type="button" class="cat-tab is-active" data-home-cat="All">All</button>
+            <button type="button" class="cat-tab" data-home-cat="Coding">Coding</button>
+            <button type="button" class="cat-tab" data-home-cat="Design">Design</button>
+            <button type="button" class="cat-tab" data-home-cat="Communication">Communication</button>
+            <button type="button" class="cat-tab" data-home-cat="Data & AI">Data &amp; AI</button>
+            <button type="button" class="cat-tab" data-home-cat="Academics">Academics</button>
+          </div>
+
+          <div id="home-offers-grid" class="cards-grid-3">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="booking-dialog" aria-labelledby="dialog-skill-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="dialog-skill-title" style="margin:0;">Book session</h2>
+        <p id="dialog-skill-meta" style="color:var(--text-muted);margin:4px 0 0;font-size:0.88rem;"></p>
+      </div>
+      <button id="dialog-close-btn" type="button" class="btn btn-outline btn-sm" aria-label="Close dialog">Close</button>
+    </div>
+    <div id="dialog-message" aria-live="polite"></div>
+    <fieldset style="border:none;padding:0;margin:0;">
+      <legend style="font-weight:700;font-size:0.88rem;">Choose an available slot (next 7 days)</legend>
+      <div id="dialog-slots" class="slot-list"></div>
+    </fieldset>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button id="dialog-confirm-btn" type="button" class="btn btn-primary">Confirm booking</button>
+    </div>
+  </dialog>
+
+  <script src="/static/thumbnails.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

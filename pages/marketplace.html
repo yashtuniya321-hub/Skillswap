@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace — SkillSwap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="marketplace">
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar navigation">
+      <div>
+        <a href="/" class="sidebar-brand"><span class="brand-mark" aria-hidden="true">S</span><span>SkillSwap</span></a>
+        <nav class="sidebar-nav">
+          <a href="/" class="side-link"><span class="side-link-left">Home</span></a>
+          <a href="/marketplace" class="side-link" aria-current="page"><span class="side-link-left">Marketplace</span></a>
+          <div class="sidebar-group-label">Categories</div>
+          <div class="sidebar-cats">
+            <a href="/marketplace?category=Coding" class="side-sublink">Coding</a>
+            <a href="/marketplace?category=Design" class="side-sublink">Design</a>
+            <a href="/marketplace?category=Communication" class="side-sublink">Communication</a>
+            <a href="/marketplace?category=Data%20%26%20AI" class="side-sublink">Data &amp; AI</a>
+            <a href="/marketplace?category=Academics" class="side-sublink">Academics</a>
+          </div>
+          <a href="/wallet" class="side-link"><span class="side-link-left">My Wallet</span><span class="side-badge" data-balance-display>—</span></a>
+          <a href="/my-sessions" class="side-link"><span class="side-link-left">My Sessions</span><span class="side-badge" data-upcoming-badge>0 upcoming</span></a>
+          <a href="/mentor-desk" class="side-link"><span class="side-link-left">Mentor Desk</span></a>
+          <a href="/leaderboard" class="side-link"><span class="side-link-left">Campus Leaderboard</span></a>
+          <a href="/messages" class="side-link"><span class="side-link-left">Messages</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="profile-mini">
+          <span class="avatar" data-member-initials>AS</span>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-member-name-display>Aarav Sharma</div>
+            <div style="font-size:0.74rem;color:var(--text-muted);" data-member-meta-display>Computer Science</div>
+            <div style="font-size:0.72rem;color:var(--blue);font-weight:700;">Roll no. {{ROLL_NUMBER}}</div>
+          </div>
+        </div>
+        <a href="/mentor-desk" class="btn btn-outline btn-sm" style="width:100%;">+ Offer a Skill</a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+          <div class="top-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="top-global-search" class="top-search" type="search" placeholder="Search marketplace, skills, or mentors..." aria-label="Search marketplace" />
+          </div>
+          <div class="breadcrumb">Marketplace / <strong>All Offers</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="credit-pill" data-balance-display data-balance-prefix="+ " aria-live="polite">+ — credits</span>
+          <div class="notif-wrap">
+            <button id="notif-btn" type="button" class="notif-btn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notif-dot" class="notif-dot"></span>
+            </button>
+            <div id="notif-popover" class="notif-popover" role="region" aria-label="Notifications">
+              <div style="font-weight:700;font-size:0.88rem;margin-bottom:6px;">Campus Updates</div>
+              <div id="notif-list">Loading...</div>
+            </div>
+          </div>
+          <label class="sr-only" for="member-switcher">Active demo member</label>
+          <select id="member-switcher" class="member-select"></select>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="section-bar animate-enter" style="--stagger:0">
+          <div>
+            <h1 style="margin:0;font-size:1.7rem;">Skill marketplace</h1>
+            <div id="marketplace-count" style="color:var(--text-muted);font-size:0.9rem;">Loading offers...</div>
+          </div>
+        </div>
+
+        <div id="marketplace-banner" aria-live="polite"></div>
+
+        <section class="toolbar animate-enter" style="--stagger:1" aria-label="Filter and sort offers">
+          <div class="field-group">
+            <label for="filter-search">Search skill or mentor</label>
+            <input id="filter-search" class="input" type="search" placeholder="e.g. Python, Figma, Maya..." />
+          </div>
+          <div class="field-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" class="select">
+              <option value="All">All categories</option>
+              <option value="Coding">Coding</option>
+              <option value="Design">Design</option>
+              <option value="Communication">Communication</option>
+              <option value="Data & AI">Data &amp; AI</option>
+              <option value="Academics">Academics</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-level">Level</label>
+            <select id="filter-level" class="select">
+              <option value="All">All levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-sort">Sort by</label>
+            <select id="filter-sort" class="select">
+              <option value="rating_desc">Highest rated</option>
+              <option value="rating_asc">Lowest rated</option>
+              <option value="cost_asc">Cost: Low to High</option>
+              <option value="cost_desc">Cost: High to Low</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="offers-grid" class="cards-grid-3" aria-label="Skill offers">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="booking-dialog" aria-labelledby="dialog-skill-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="dialog-skill-title" style="margin:0;">Book session</h2>
+        <p id="dialog-skill-meta" style="color:var(--text-muted);margin:4px 0 0;font-size:0.88rem;"></p>
+      </div>
+      <button id="dialog-close-btn" type="button" class="btn btn-outline btn-sm" aria-label="Close dialog">Close</button>
+    </div>
+    <div id="dialog-message" aria-live="polite"></div>
+    <fieldset style="border:none;padding:0;margin:0;">
+      <legend style="font-weight:700;font-size:0.88rem;">Choose an available slot (next 7 days)</legend>
+      <div id="dialog-slots" class="slot-list"></div>
+    </fieldset>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button id="dialog-confirm-btn" type="button" class="btn btn-primary">Confirm booking</button>
+    </div>
+  </dialog>
+
+  <script src="/static/thumbnails.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
